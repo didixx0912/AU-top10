@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   update-proxies:
-    runs-on: Windows-latest
+    runs-on: ubantu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
