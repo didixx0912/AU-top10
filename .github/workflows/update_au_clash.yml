@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   update-proxies:
-    runs-on: ubantu-latest
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
