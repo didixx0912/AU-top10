@@ -1,43 +1,86 @@
 name: Update AU Top10 Clash Subscription
 
+
+
 on:
+
   schedule:
+
     - cron: '0 0,12 * * *'
+
   workflow_dispatch:
 
+
+
 permissions:
+
   contents: write
 
+
+
 jobs:
+
   build-and-update:
+
     runs-on: ubuntu-latest
+
     timeout-minutes: 15
 
+
+
     steps:
+
       - name: Checkout repository
+
         uses: actions/checkout@v4
 
+
+
       - name: Set up Python 3.11
+
         uses: actions/setup-python@v5
+
         with:
+
           python-version: '3.11'
 
+
+
       - name: Install dependencies
+
         run: |
+
           python -m pip install --upgrade pip
+
           pip install "requests[socks]" beautifulsoup4 pyyaml
 
+
+
       - name: Run AU IP scraper script
+
         run: python update_au_proxies.py
 
+
+
       - name: Commit and push updated files
+
         run: |
-          git config --local [invalid URL] "github-actions[bot]@users.noreply.github.com"
-          git config --local [invalid URL] "github-actions[bot]"
+
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+
+          git config --local user.name "github-actions[bot]"
+
           git add au_top10_clash.yaml cn_top10_clash.yaml
+
           if git diff --staged --quiet; then
+
             echo "节点列表无变化，跳过提交。"
+
           else
+
             git commit -m "chore: auto-update AU clash nodes [skip ci]"
+
             git push
+
           fi
+
