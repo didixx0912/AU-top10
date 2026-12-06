@@ -4,41 +4,37 @@ mode: rule
 log-level: info
 unified-delay: true
 proxies:
-- name: AU-01-Brisbane-TelstraLimit-HTTP
+- name: AU-01-Melbourne-IntervolvePt-HTTP
   type: http
-  server: 144.139.247.178
-  port: 58000
-- name: AU-02-Melbourne-AussieFibreP-HTTP
+  server: 114.111.151.41
+  port: 80
+- name: AU-02-Brisbane-HostNetworks-HTTP
   type: http
-  server: 159.196.182.72
-  port: 8080
-- name: AU-03-Melbourne-MicrosoftCor-HTTPS
+  server: 202.174.103.98
+  port: 3128
+- name: AU-03-Melbourne-OracleCorpor-SOCKS5
+  type: socks5
+  server: 168.138.9.147
+  port: 1080
+- name: AU-04-Brisbane-AussieFibreP-HTTP
+  type: http
+  server: 180.181.215.232
+  port: 3128
+- name: AU-05-Melbourne-MicrosoftCor-HTTPS
   type: http
   server: 4.198.140.211
   port: 443
   tls: true
   skip-cert-verify: true
-- name: AU-04-Brisbane-GSLNetworksP-HTTPS
+- name: AU-06-Brisbane-GSLNetworksP-HTTPS
   type: http
   server: 103.62.50.130
   port: 443
   tls: true
   skip-cert-verify: true
-- name: AU-05-Sydney-5GNETWORKOPE-HTTPS
+- name: AU-07-Sydney-5GNETWORKOPE-HTTPS
   type: http
   server: 103.77.232.74
-  port: 9443
-  tls: true
-  skip-cert-verify: true
-- name: AU-06-Sydney-AmazoncomInc-HTTPS
-  type: http
-  server: 13.239.253.213
-  port: 6271
-  tls: true
-  skip-cert-verify: true
-- name: AU-07-Sydney-OracleCorpor-HTTPS
-  type: http
-  server: 140.238.205.29
   port: 443
   tls: true
   skip-cert-verify: true
@@ -48,10 +44,10 @@ proxies:
   port: 443
   tls: true
   skip-cert-verify: true
-- name: AU-09-Adelaide-5GNETWORKOPE-HTTPS
+- name: AU-09-Sydney-OracleCorpor-HTTPS
   type: http
-  server: 103.108.92.82
-  port: 9443
+  server: 140.238.205.29
+  port: 443
   tls: true
   skip-cert-verify: true
 - name: AU-10-Brisbane-5GNETWORKOPE-HTTPS
@@ -65,15 +61,15 @@ proxy-groups:
   type: select
   proxies:
   - AU-Auto
-  - AU-01-Brisbane-TelstraLimit-HTTP
-  - AU-02-Melbourne-AussieFibreP-HTTP
-  - AU-03-Melbourne-MicrosoftCor-HTTPS
-  - AU-04-Brisbane-GSLNetworksP-HTTPS
-  - AU-05-Sydney-5GNETWORKOPE-HTTPS
-  - AU-06-Sydney-AmazoncomInc-HTTPS
-  - AU-07-Sydney-OracleCorpor-HTTPS
+  - AU-01-Melbourne-IntervolvePt-HTTP
+  - AU-02-Brisbane-HostNetworks-HTTP
+  - AU-03-Melbourne-OracleCorpor-SOCKS5
+  - AU-04-Brisbane-AussieFibreP-HTTP
+  - AU-05-Melbourne-MicrosoftCor-HTTPS
+  - AU-06-Brisbane-GSLNetworksP-HTTPS
+  - AU-07-Sydney-5GNETWORKOPE-HTTPS
   - AU-08-Sydney-OracleCorpor-HTTPS
-  - AU-09-Adelaide-5GNETWORKOPE-HTTPS
+  - AU-09-Sydney-OracleCorpor-HTTPS
   - AU-10-Brisbane-5GNETWORKOPE-HTTPS
   - DIRECT
 - name: AU-Auto
@@ -82,15 +78,15 @@ proxy-groups:
   interval: 300
   tolerance: 50
   proxies:
-  - AU-01-Brisbane-TelstraLimit-HTTP
-  - AU-02-Melbourne-AussieFibreP-HTTP
-  - AU-03-Melbourne-MicrosoftCor-HTTPS
-  - AU-04-Brisbane-GSLNetworksP-HTTPS
-  - AU-05-Sydney-5GNETWORKOPE-HTTPS
-  - AU-06-Sydney-AmazoncomInc-HTTPS
-  - AU-07-Sydney-OracleCorpor-HTTPS
+  - AU-01-Melbourne-IntervolvePt-HTTP
+  - AU-02-Brisbane-HostNetworks-HTTP
+  - AU-03-Melbourne-OracleCorpor-SOCKS5
+  - AU-04-Brisbane-AussieFibreP-HTTP
+  - AU-05-Melbourne-MicrosoftCor-HTTPS
+  - AU-06-Brisbane-GSLNetworksP-HTTPS
+  - AU-07-Sydney-5GNETWORKOPE-HTTPS
   - AU-08-Sydney-OracleCorpor-HTTPS
-  - AU-09-Adelaide-5GNETWORKOPE-HTTPS
+  - AU-09-Sydney-OracleCorpor-HTTPS
   - AU-10-Brisbane-5GNETWORKOPE-HTTPS
 rules:
 - MATCH,AU-Select

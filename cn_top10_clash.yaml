@@ -8,47 +8,47 @@ proxies:
   type: socks5
   server: 218.77.50.79
   port: 6666
-- name: CN-02-上海-电信-HTTPS
-  type: http
-  server: 180.166.128.182
-  port: 13010
-  tls: true
-  skip-cert-verify: true
-- name: CN-03-江苏南京-电信-HTTPS
+- name: CN-02-江苏南京-电信-HTTPS
   type: http
   server: 117.82.138.100
   port: 1080
   tls: true
   skip-cert-verify: true
-- name: CN-04-江苏Changzhou-电信-HTTPS
+- name: CN-03-江苏Changzhou-电信-HTTPS
   type: http
   server: 118.184.157.67
   port: 4443
   tls: true
   skip-cert-verify: true
-- name: CN-05-江苏南京-电信-HTTP
+- name: CN-04-上海-电信-HTTPS
   type: http
-  server: 61.155.3.26
-  port: 3128
-- name: CN-06-海南海口-联通-HTTP
+  server: 180.166.128.182
+  port: 13010
+  tls: true
+  skip-cert-verify: true
+- name: CN-05-海南海口-联通-HTTP
   type: http
   server: 153.0.171.163
   port: 8085
-- name: CN-07-四川成都-电信-HTTP
+- name: CN-06-四川成都-电信-HTTP
   type: http
   server: 60.247.225.197
   port: 8880
-- name: CN-08-海南Xiuying-移动-SOCKS5
-  type: socks5
-  server: 221.176.85.234
-  port: 1080
-- name: CN-09-浙江杭州-联通-HTTP
+- name: CN-07-江苏南京-电信-HTTP
   type: http
-  server: 60.12.215.23
+  server: 61.155.3.26
+  port: 3128
+- name: CN-08-安徽合肥-电信-HTTP
+  type: http
+  server: 220.178.229.83
   port: 7302
-- name: CN-10-山西太原-电信-HTTP
+- name: CN-09-上海-电信-HTTP
   type: http
-  server: 1.71.170.146
+  server: 180.167.238.98
+  port: 7302
+- name: CN-10-新疆Ürümqi-电信-HTTP
+  type: http
+  server: 222.83.110.83
   port: 7302
 proxy-groups:
 - name: CN-Select
@@ -56,15 +56,15 @@ proxy-groups:
   proxies:
   - CN-Auto
   - CN-01-湖南长沙-电信-SOCKS5
-  - CN-02-上海-电信-HTTPS
-  - CN-03-江苏南京-电信-HTTPS
-  - CN-04-江苏Changzhou-电信-HTTPS
-  - CN-05-江苏南京-电信-HTTP
-  - CN-06-海南海口-联通-HTTP
-  - CN-07-四川成都-电信-HTTP
-  - CN-08-海南Xiuying-移动-SOCKS5
-  - CN-09-浙江杭州-联通-HTTP
-  - CN-10-山西太原-电信-HTTP
+  - CN-02-江苏南京-电信-HTTPS
+  - CN-03-江苏Changzhou-电信-HTTPS
+  - CN-04-上海-电信-HTTPS
+  - CN-05-海南海口-联通-HTTP
+  - CN-06-四川成都-电信-HTTP
+  - CN-07-江苏南京-电信-HTTP
+  - CN-08-安徽合肥-电信-HTTP
+  - CN-09-上海-电信-HTTP
+  - CN-10-新疆Ürümqi-电信-HTTP
   - DIRECT
 - name: CN-Auto
   type: url-test
@@ -73,14 +73,14 @@ proxy-groups:
   tolerance: 50
   proxies:
   - CN-01-湖南长沙-电信-SOCKS5
-  - CN-02-上海-电信-HTTPS
-  - CN-03-江苏南京-电信-HTTPS
-  - CN-04-江苏Changzhou-电信-HTTPS
-  - CN-05-江苏南京-电信-HTTP
-  - CN-06-海南海口-联通-HTTP
-  - CN-07-四川成都-电信-HTTP
-  - CN-08-海南Xiuying-移动-SOCKS5
-  - CN-09-浙江杭州-联通-HTTP
-  - CN-10-山西太原-电信-HTTP
+  - CN-02-江苏南京-电信-HTTPS
+  - CN-03-江苏Changzhou-电信-HTTPS
+  - CN-04-上海-电信-HTTPS
+  - CN-05-海南海口-联通-HTTP
+  - CN-06-四川成都-电信-HTTP
+  - CN-07-江苏南京-电信-HTTP
+  - CN-08-安徽合肥-电信-HTTP
+  - CN-09-上海-电信-HTTP
+  - CN-10-新疆Ürümqi-电信-HTTP
 rules:
 - MATCH,CN-Select
