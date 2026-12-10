@@ -4,15 +4,15 @@ mode: rule
 log-level: info
 unified-delay: true
 proxies:
-- name: AU-01-Sydney-5GNETWORKOPE-HTTPS
-  type: http
-  server: 103.77.232.74
-  port: 9443
-  tls: true
-  skip-cert-verify: true
-- name: AU-02-Melbourne-MicrosoftCor-HTTPS
+- name: AU-01-Melbourne-MicrosoftCor-HTTPS
   type: http
   server: 4.198.140.211
+  port: 443
+  tls: true
+  skip-cert-verify: true
+- name: AU-02-Sydney-5GNETWORKOPE-HTTPS
+  type: http
+  server: 103.77.232.74
   port: 443
   tls: true
   skip-cert-verify: true
@@ -24,34 +24,32 @@ proxies:
   skip-cert-verify: true
 - name: AU-04-Sydney-OracleCorpor-HTTPS
   type: http
-  server: 140.238.207.23
+  server: 140.238.205.29
   port: 443
   tls: true
   skip-cert-verify: true
 - name: AU-05-Sydney-OracleCorpor-HTTPS
   type: http
-  server: 140.238.205.29
+  server: 140.238.207.23
   port: 443
   tls: true
   skip-cert-verify: true
-- name: AU-06-Adelaide-5GNETWORKOPE-HTTPS
-  type: http
-  server: 103.108.92.82
-  port: 9443
-  tls: true
-  skip-cert-verify: true
-- name: AU-07-Brisbane-5GNETWORKOPE-HTTPS
+- name: AU-06-Brisbane-5GNETWORKOPE-HTTPS
   type: http
   server: 103.108.95.226
   port: 9443
   tls: true
   skip-cert-verify: true
-- name: AU-08-Sydney-OVHSAS-HTTPS
+- name: AU-07-Sydney-OVHSAS-HTTPS
   type: http
   server: 51.161.152.170
   port: 443
   tls: true
   skip-cert-verify: true
+- name: AU-08-Sydney-OVHSAS-HTTP
+  type: http
+  server: 51.161.131.235
+  port: 8080
 - name: AU-09-Adelaide-GSLNetworksP-HTTPS
   type: http
   server: 116.90.72.242
@@ -69,14 +67,14 @@ proxy-groups:
   type: select
   proxies:
   - AU-Auto
-  - AU-01-Sydney-5GNETWORKOPE-HTTPS
-  - AU-02-Melbourne-MicrosoftCor-HTTPS
+  - AU-01-Melbourne-MicrosoftCor-HTTPS
+  - AU-02-Sydney-5GNETWORKOPE-HTTPS
   - AU-03-Brisbane-GSLNetworksP-HTTPS
   - AU-04-Sydney-OracleCorpor-HTTPS
   - AU-05-Sydney-OracleCorpor-HTTPS
-  - AU-06-Adelaide-5GNETWORKOPE-HTTPS
-  - AU-07-Brisbane-5GNETWORKOPE-HTTPS
-  - AU-08-Sydney-OVHSAS-HTTPS
+  - AU-06-Brisbane-5GNETWORKOPE-HTTPS
+  - AU-07-Sydney-OVHSAS-HTTPS
+  - AU-08-Sydney-OVHSAS-HTTP
   - AU-09-Adelaide-GSLNetworksP-HTTPS
   - AU-10-Perth-GSLNetworksP-HTTPS
   - DIRECT
@@ -86,14 +84,14 @@ proxy-groups:
   interval: 300
   tolerance: 50
   proxies:
-  - AU-01-Sydney-5GNETWORKOPE-HTTPS
-  - AU-02-Melbourne-MicrosoftCor-HTTPS
+  - AU-01-Melbourne-MicrosoftCor-HTTPS
+  - AU-02-Sydney-5GNETWORKOPE-HTTPS
   - AU-03-Brisbane-GSLNetworksP-HTTPS
   - AU-04-Sydney-OracleCorpor-HTTPS
   - AU-05-Sydney-OracleCorpor-HTTPS
-  - AU-06-Adelaide-5GNETWORKOPE-HTTPS
-  - AU-07-Brisbane-5GNETWORKOPE-HTTPS
-  - AU-08-Sydney-OVHSAS-HTTPS
+  - AU-06-Brisbane-5GNETWORKOPE-HTTPS
+  - AU-07-Sydney-OVHSAS-HTTPS
+  - AU-08-Sydney-OVHSAS-HTTP
   - AU-09-Adelaide-GSLNetworksP-HTTPS
   - AU-10-Perth-GSLNetworksP-HTTPS
 rules:
