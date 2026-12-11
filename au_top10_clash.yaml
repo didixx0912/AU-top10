@@ -10,73 +10,59 @@ proxies:
   port: 443
   tls: true
   skip-cert-verify: true
-- name: AU-02-Sydney-5GNETWORKOPE-HTTPS
-  type: http
-  server: 103.77.232.74
-  port: 443
-  tls: true
-  skip-cert-verify: true
-- name: AU-03-Brisbane-GSLNetworksP-HTTPS
+- name: AU-02-Brisbane-GSLNetworksP-HTTPS
   type: http
   server: 103.62.50.130
   port: 443
   tls: true
   skip-cert-verify: true
-- name: AU-04-Sydney-OracleCorpor-HTTPS
+- name: AU-03-Sydney-CloudflareLo-HTTP
   type: http
-  server: 140.238.205.29
-  port: 443
-  tls: true
-  skip-cert-verify: true
-- name: AU-05-Sydney-OracleCorpor-HTTPS
+  server: 192.65.217.68
+  port: 80
+- name: AU-04-Sydney-CloudflareLo-HTTP
   type: http
-  server: 140.238.207.23
-  port: 443
-  tls: true
-  skip-cert-verify: true
-- name: AU-06-Brisbane-5GNETWORKOPE-HTTPS
+  server: 103.169.142.106
+  port: 80
+- name: AU-05-Sydney-CloudflareLo-HTTP
   type: http
-  server: 103.108.95.226
-  port: 9443
-  tls: true
-  skip-cert-verify: true
-- name: AU-07-Sydney-OVHSAS-HTTPS
+  server: 103.169.142.105
+  port: 80
+- name: AU-06-Sydney-CloudflareLo-HTTP
   type: http
-  server: 51.161.152.170
-  port: 443
-  tls: true
-  skip-cert-verify: true
-- name: AU-08-Sydney-OVHSAS-HTTP
+  server: 103.169.142.48
+  port: 80
+- name: AU-07-Sydney-CloudflareLo-HTTP
   type: http
-  server: 51.161.131.235
-  port: 8080
-- name: AU-09-Adelaide-GSLNetworksP-HTTPS
+  server: 103.169.142.58
+  port: 80
+- name: AU-08-Sydney-CloudflareLo-HTTP
   type: http
-  server: 116.90.72.242
-  port: 9443
-  tls: true
-  skip-cert-verify: true
-- name: AU-10-Perth-GSLNetworksP-HTTPS
+  server: 103.169.142.75
+  port: 80
+- name: AU-09-Sydney-CloudflareLo-HTTP
   type: http
-  server: 103.107.197.146
-  port: 9443
-  tls: true
-  skip-cert-verify: true
+  server: 103.169.142.164
+  port: 80
+- name: AU-10-Sydney-CloudflareLo-HTTP
+  type: http
+  server: 103.169.142.245
+  port: 80
 proxy-groups:
 - name: AU-Select
   type: select
   proxies:
   - AU-Auto
   - AU-01-Melbourne-MicrosoftCor-HTTPS
-  - AU-02-Sydney-5GNETWORKOPE-HTTPS
-  - AU-03-Brisbane-GSLNetworksP-HTTPS
-  - AU-04-Sydney-OracleCorpor-HTTPS
-  - AU-05-Sydney-OracleCorpor-HTTPS
-  - AU-06-Brisbane-5GNETWORKOPE-HTTPS
-  - AU-07-Sydney-OVHSAS-HTTPS
-  - AU-08-Sydney-OVHSAS-HTTP
-  - AU-09-Adelaide-GSLNetworksP-HTTPS
-  - AU-10-Perth-GSLNetworksP-HTTPS
+  - AU-02-Brisbane-GSLNetworksP-HTTPS
+  - AU-03-Sydney-CloudflareLo-HTTP
+  - AU-04-Sydney-CloudflareLo-HTTP
+  - AU-05-Sydney-CloudflareLo-HTTP
+  - AU-06-Sydney-CloudflareLo-HTTP
+  - AU-07-Sydney-CloudflareLo-HTTP
+  - AU-08-Sydney-CloudflareLo-HTTP
+  - AU-09-Sydney-CloudflareLo-HTTP
+  - AU-10-Sydney-CloudflareLo-HTTP
   - DIRECT
 - name: AU-Auto
   type: url-test
@@ -85,14 +71,14 @@ proxy-groups:
   tolerance: 50
   proxies:
   - AU-01-Melbourne-MicrosoftCor-HTTPS
-  - AU-02-Sydney-5GNETWORKOPE-HTTPS
-  - AU-03-Brisbane-GSLNetworksP-HTTPS
-  - AU-04-Sydney-OracleCorpor-HTTPS
-  - AU-05-Sydney-OracleCorpor-HTTPS
-  - AU-06-Brisbane-5GNETWORKOPE-HTTPS
-  - AU-07-Sydney-OVHSAS-HTTPS
-  - AU-08-Sydney-OVHSAS-HTTP
-  - AU-09-Adelaide-GSLNetworksP-HTTPS
-  - AU-10-Perth-GSLNetworksP-HTTPS
+  - AU-02-Brisbane-GSLNetworksP-HTTPS
+  - AU-03-Sydney-CloudflareLo-HTTP
+  - AU-04-Sydney-CloudflareLo-HTTP
+  - AU-05-Sydney-CloudflareLo-HTTP
+  - AU-06-Sydney-CloudflareLo-HTTP
+  - AU-07-Sydney-CloudflareLo-HTTP
+  - AU-08-Sydney-CloudflareLo-HTTP
+  - AU-09-Sydney-CloudflareLo-HTTP
+  - AU-10-Sydney-CloudflareLo-HTTP
 rules:
 - MATCH,AU-Select
