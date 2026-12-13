@@ -11,7 +11,7 @@ proxies:
 - name: AU-02-Sydney-5GNETWORKOPE-HTTPS
   type: http
   server: 103.77.232.74
-  port: 443
+  port: 9443
   tls: true
   skip-cert-verify: true
 - name: AU-03-Brisbane-GSLNetworksP-HTTPS
@@ -20,35 +20,33 @@ proxies:
   port: 443
   tls: true
   skip-cert-verify: true
-- name: AU-04-Melbourne-MicrosoftCor-HTTPS
+- name: AU-04-Sydney-CloudflareLo-HTTP
   type: http
-  server: 4.198.140.211
-  port: 443
-  tls: true
-  skip-cert-verify: true
+  server: 103.169.142.90
+  port: 80
 - name: AU-05-Sydney-CloudflareLo-HTTP
   type: http
-  server: 103.169.142.61
+  server: 103.169.142.96
   port: 80
 - name: AU-06-Sydney-CloudflareLo-HTTP
   type: http
-  server: 192.65.217.68
+  server: 103.169.142.183
   port: 80
 - name: AU-07-Sydney-CloudflareLo-HTTP
   type: http
-  server: 103.169.142.106
+  server: 103.169.142.26
   port: 80
 - name: AU-08-Sydney-CloudflareLo-HTTP
   type: http
-  server: 103.169.142.48
+  server: 103.169.142.179
   port: 80
 - name: AU-09-Sydney-CloudflareLo-HTTP
   type: http
-  server: 103.169.142.58
+  server: 103.169.142.24
   port: 80
 - name: AU-10-Sydney-CloudflareLo-HTTP
   type: http
-  server: 103.169.142.164
+  server: 103.169.142.57
   port: 80
 proxy-groups:
 - name: AU-Select
@@ -58,7 +56,7 @@ proxy-groups:
   - AU-01-Adelaide-Escapenet-HTTP
   - AU-02-Sydney-5GNETWORKOPE-HTTPS
   - AU-03-Brisbane-GSLNetworksP-HTTPS
-  - AU-04-Melbourne-MicrosoftCor-HTTPS
+  - AU-04-Sydney-CloudflareLo-HTTP
   - AU-05-Sydney-CloudflareLo-HTTP
   - AU-06-Sydney-CloudflareLo-HTTP
   - AU-07-Sydney-CloudflareLo-HTTP
@@ -75,7 +73,7 @@ proxy-groups:
   - AU-01-Adelaide-Escapenet-HTTP
   - AU-02-Sydney-5GNETWORKOPE-HTTPS
   - AU-03-Brisbane-GSLNetworksP-HTTPS
-  - AU-04-Melbourne-MicrosoftCor-HTTPS
+  - AU-04-Sydney-CloudflareLo-HTTP
   - AU-05-Sydney-CloudflareLo-HTTP
   - AU-06-Sydney-CloudflareLo-HTTP
   - AU-07-Sydney-CloudflareLo-HTTP
