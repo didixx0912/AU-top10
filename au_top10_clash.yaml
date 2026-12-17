@@ -4,54 +4,58 @@ mode: rule
 log-level: info
 unified-delay: true
 proxies:
-- name: AU-01-Melbourne-IntervolvePt-HTTP
+- name: AU-01-Sydney-DickerDataLt-SOCKS5
+  type: socks5
+  server: 103.248.47.230
+  port: 1080
+- name: AU-02-Brisbane-GSLNetworksP-HTTPS
   type: http
-  server: 114.111.151.41
-  port: 80
-- name: AU-02-Sydney-CloudflareLo-HTTP
+  server: 103.62.50.130
+  port: 443
+  tls: true
+  skip-cert-verify: true
+- name: AU-03-Melbourne-MicrosoftCor-HTTPS
   type: http
-  server: 103.169.142.36
-  port: 80
-- name: AU-03-Sydney-CloudflareLo-HTTP
-  type: http
-  server: 103.169.142.166
-  port: 80
+  server: 4.198.140.211
+  port: 443
+  tls: true
+  skip-cert-verify: true
 - name: AU-04-Sydney-CloudflareLo-HTTP
   type: http
-  server: 103.169.142.103
+  server: 103.169.142.43
   port: 80
 - name: AU-05-Sydney-CloudflareLo-HTTP
   type: http
-  server: 103.169.142.89
+  server: 192.65.217.81
   port: 80
 - name: AU-06-Sydney-CloudflareLo-HTTP
   type: http
-  server: 103.169.142.241
+  server: 103.169.142.28
   port: 80
 - name: AU-07-Sydney-CloudflareLo-HTTP
   type: http
-  server: 103.169.142.22
+  server: 103.169.142.7
   port: 80
 - name: AU-08-Sydney-CloudflareLo-HTTP
   type: http
-  server: 103.169.142.254
+  server: 103.169.142.143
   port: 80
 - name: AU-09-Sydney-CloudflareLo-HTTP
   type: http
-  server: 103.169.142.172
+  server: 103.169.142.216
   port: 80
 - name: AU-10-Sydney-CloudflareLo-HTTP
   type: http
-  server: 103.169.142.115
+  server: 103.169.142.148
   port: 80
 proxy-groups:
 - name: AU-Select
   type: select
   proxies:
   - AU-Auto
-  - AU-01-Melbourne-IntervolvePt-HTTP
-  - AU-02-Sydney-CloudflareLo-HTTP
-  - AU-03-Sydney-CloudflareLo-HTTP
+  - AU-01-Sydney-DickerDataLt-SOCKS5
+  - AU-02-Brisbane-GSLNetworksP-HTTPS
+  - AU-03-Melbourne-MicrosoftCor-HTTPS
   - AU-04-Sydney-CloudflareLo-HTTP
   - AU-05-Sydney-CloudflareLo-HTTP
   - AU-06-Sydney-CloudflareLo-HTTP
@@ -66,9 +70,9 @@ proxy-groups:
   interval: 300
   tolerance: 50
   proxies:
-  - AU-01-Melbourne-IntervolvePt-HTTP
-  - AU-02-Sydney-CloudflareLo-HTTP
-  - AU-03-Sydney-CloudflareLo-HTTP
+  - AU-01-Sydney-DickerDataLt-SOCKS5
+  - AU-02-Brisbane-GSLNetworksP-HTTPS
+  - AU-03-Melbourne-MicrosoftCor-HTTPS
   - AU-04-Sydney-CloudflareLo-HTTP
   - AU-05-Sydney-CloudflareLo-HTTP
   - AU-06-Sydney-CloudflareLo-HTTP

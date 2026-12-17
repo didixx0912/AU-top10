@@ -4,65 +4,65 @@ mode: rule
 log-level: info
 unified-delay: true
 proxies:
-- name: CN-01-海南海口-联通-HTTP
-  type: http
-  server: 153.0.171.163
-  port: 8085
-- name: CN-02-浙江杭州-联通-HTTP
-  type: http
-  server: 123.154.111.249
-  port: 8085
-- name: CN-03-安徽合肥-电信-HTTP
-  type: http
-  server: 202.111.196.23
-  port: 1920
-- name: CN-04-吉林长春-联通-HTTP
-  type: http
-  server: 119.51.65.228
-  port: 8085
-- name: CN-05-江苏南京-电信-HTTPS
+- name: CN-01-广东广州-移动-SOCKS5
+  type: socks5
+  server: 221.176.85.235
+  port: 1080
+- name: CN-02-湖南长沙-电信-SOCKS5
+  type: socks5
+  server: 218.77.50.79
+  port: 6666
+- name: CN-03-广西Pingguo-电信-SOCKS5
+  type: socks5
+  server: 171.105.66.33
+  port: 1088
+- name: CN-04-湖北武汉-电信-SOCKS5
+  type: socks5
+  server: 58.48.84.30
+  port: 7302
+- name: CN-05-江苏南京-电信-SOCKS5
+  type: socks5
+  server: 49.87.33.162
+  port: 8989
+- name: CN-06-北京-电信-SOCKS5
+  type: socks5
+  server: 120.133.82.62
+  port: 44020
+- name: CN-07-江苏南京-电信-HTTPS
   type: http
   server: 117.82.138.100
   port: 1080
   tls: true
   skip-cert-verify: true
-- name: CN-06-上海-电信-HTTPS
+- name: CN-08-上海-电信-HTTPS
   type: http
   server: 180.166.128.182
-  port: 11200
+  port: 13010
   tls: true
   skip-cert-verify: true
-- name: CN-07-浙江Shaoxing-电信-HTTP
+- name: CN-09-上海-联通-HTTP
   type: http
-  server: 60.187.246.47
+  server: 139.227.221.198
   port: 8085
-- name: CN-08-江苏南京-电信-SOCKS5
-  type: socks5
-  server: 49.87.33.162
-  port: 8989
-- name: CN-09-北京-电信-HTTP
+- name: CN-10-江苏南京-电信-HTTP
   type: http
-  server: 14.103.200.3
-  port: 3128
-- name: CN-10-上海-电信-SOCKS5
-  type: socks5
-  server: 117.50.223.75
-  port: 1080
+  server: 61.155.242.150
+  port: 5566
 proxy-groups:
 - name: CN-Select
   type: select
   proxies:
   - CN-Auto
-  - CN-01-海南海口-联通-HTTP
-  - CN-02-浙江杭州-联通-HTTP
-  - CN-03-安徽合肥-电信-HTTP
-  - CN-04-吉林长春-联通-HTTP
-  - CN-05-江苏南京-电信-HTTPS
-  - CN-06-上海-电信-HTTPS
-  - CN-07-浙江Shaoxing-电信-HTTP
-  - CN-08-江苏南京-电信-SOCKS5
-  - CN-09-北京-电信-HTTP
-  - CN-10-上海-电信-SOCKS5
+  - CN-01-广东广州-移动-SOCKS5
+  - CN-02-湖南长沙-电信-SOCKS5
+  - CN-03-广西Pingguo-电信-SOCKS5
+  - CN-04-湖北武汉-电信-SOCKS5
+  - CN-05-江苏南京-电信-SOCKS5
+  - CN-06-北京-电信-SOCKS5
+  - CN-07-江苏南京-电信-HTTPS
+  - CN-08-上海-电信-HTTPS
+  - CN-09-上海-联通-HTTP
+  - CN-10-江苏南京-电信-HTTP
   - DIRECT
 - name: CN-Auto
   type: url-test
@@ -70,15 +70,15 @@ proxy-groups:
   interval: 300
   tolerance: 50
   proxies:
-  - CN-01-海南海口-联通-HTTP
-  - CN-02-浙江杭州-联通-HTTP
-  - CN-03-安徽合肥-电信-HTTP
-  - CN-04-吉林长春-联通-HTTP
-  - CN-05-江苏南京-电信-HTTPS
-  - CN-06-上海-电信-HTTPS
-  - CN-07-浙江Shaoxing-电信-HTTP
-  - CN-08-江苏南京-电信-SOCKS5
-  - CN-09-北京-电信-HTTP
-  - CN-10-上海-电信-SOCKS5
+  - CN-01-广东广州-移动-SOCKS5
+  - CN-02-湖南长沙-电信-SOCKS5
+  - CN-03-广西Pingguo-电信-SOCKS5
+  - CN-04-湖北武汉-电信-SOCKS5
+  - CN-05-江苏南京-电信-SOCKS5
+  - CN-06-北京-电信-SOCKS5
+  - CN-07-江苏南京-电信-HTTPS
+  - CN-08-上海-电信-HTTPS
+  - CN-09-上海-联通-HTTP
+  - CN-10-江苏南京-电信-HTTP
 rules:
 - MATCH,CN-Select
