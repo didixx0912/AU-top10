@@ -4,59 +4,57 @@ mode: rule
 log-level: info
 unified-delay: true
 proxies:
-- name: AU-01-Melbourne-IntervolvePt-HTTP
+- name: AU-01-Brisbane-AussieFibreP-HTTP
   type: http
-  server: 114.111.151.41
-  port: 80
-- name: AU-02-Brisbane-TelstraLimit-HTTP
-  type: http
-  server: 144.139.247.178
-  port: 58000
-- name: AU-03-Brisbane-GSLNetworksP-HTTPS
-  type: http
-  server: 103.62.50.130
-  port: 443
-  tls: true
-  skip-cert-verify: true
-- name: AU-04-Melbourne-MicrosoftCor-HTTPS
+  server: 180.181.215.232
+  port: 3128
+- name: AU-02-Melbourne-MicrosoftCor-HTTPS
   type: http
   server: 4.198.140.211
   port: 443
   tls: true
   skip-cert-verify: true
+- name: AU-03-Sydney-CloudflareLo-HTTP
+  type: http
+  server: 103.169.142.161
+  port: 80
+- name: AU-04-Sydney-CloudflareLo-HTTP
+  type: http
+  server: 103.169.142.235
+  port: 80
 - name: AU-05-Sydney-CloudflareLo-HTTP
   type: http
-  server: 103.169.142.154
+  server: 103.169.142.37
   port: 80
 - name: AU-06-Sydney-CloudflareLo-HTTP
   type: http
-  server: 103.169.142.205
+  server: 103.169.142.38
   port: 80
 - name: AU-07-Sydney-CloudflareLo-HTTP
   type: http
-  server: 103.169.142.43
+  server: 103.169.142.59
   port: 80
 - name: AU-08-Sydney-CloudflareLo-HTTP
   type: http
-  server: 192.65.217.81
+  server: 103.169.142.56
   port: 80
 - name: AU-09-Sydney-CloudflareLo-HTTP
   type: http
-  server: 103.169.142.28
+  server: 103.169.142.112
   port: 80
 - name: AU-10-Sydney-CloudflareLo-HTTP
   type: http
-  server: 103.169.142.7
+  server: 103.169.142.177
   port: 80
 proxy-groups:
 - name: AU-Select
   type: select
   proxies:
   - AU-Auto
-  - AU-01-Melbourne-IntervolvePt-HTTP
-  - AU-02-Brisbane-TelstraLimit-HTTP
-  - AU-03-Brisbane-GSLNetworksP-HTTPS
-  - AU-04-Melbourne-MicrosoftCor-HTTPS
+  - AU-01-Brisbane-AussieFibreP-HTTP
+  - AU-02-Melbourne-MicrosoftCor-HTTPS
+  - AU-03-Sydney-CloudflareLo-HTTP
+  - AU-04-Sydney-CloudflareLo-HTTP
   - AU-05-Sydney-CloudflareLo-HTTP
   - AU-06-Sydney-CloudflareLo-HTTP
   - AU-07-Sydney-CloudflareLo-HTTP
@@ -70,10 +68,10 @@ proxy-groups:
   interval: 300
   tolerance: 50
   proxies:
-  - AU-01-Melbourne-IntervolvePt-HTTP
-  - AU-02-Brisbane-TelstraLimit-HTTP
-  - AU-03-Brisbane-GSLNetworksP-HTTPS
-  - AU-04-Melbourne-MicrosoftCor-HTTPS
+  - AU-01-Brisbane-AussieFibreP-HTTP
+  - AU-02-Melbourne-MicrosoftCor-HTTPS
+  - AU-03-Sydney-CloudflareLo-HTTP
+  - AU-04-Sydney-CloudflareLo-HTTP
   - AU-05-Sydney-CloudflareLo-HTTP
   - AU-06-Sydney-CloudflareLo-HTTP
   - AU-07-Sydney-CloudflareLo-HTTP

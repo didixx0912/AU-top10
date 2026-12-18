@@ -8,61 +8,59 @@ proxies:
   type: http
   server: 123.154.111.249
   port: 8085
-- name: CN-02-上海-联通-HTTP
+- name: CN-02-上海-电信-HTTPS
   type: http
-  server: 139.227.221.198
-  port: 8085
-- name: CN-03-浙江Shaoxing-电信-HTTP
-  type: http
-  server: 60.187.246.47
-  port: 8085
-- name: CN-04-海南海口-联通-HTTP
-  type: http
-  server: 153.0.171.163
-  port: 8085
-- name: CN-05-吉林长春-联通-HTTP
+  server: 180.166.128.182
+  port: 13010
+  tls: true
+  skip-cert-verify: true
+- name: CN-03-吉林长春-联通-HTTP
   type: http
   server: 119.51.65.228
   port: 8085
-- name: CN-06-安徽合肥-电信-HTTP
+- name: CN-04-上海-联通-HTTP
   type: http
-  server: 202.111.196.23
-  port: 1920
-- name: CN-07-江苏南京-电信-HTTPS
+  server: 139.227.221.198
+  port: 8085
+- name: CN-05-海南海口-联通-HTTP
   type: http
-  server: 117.82.138.100
-  port: 1080
-  tls: true
-  skip-cert-verify: true
-- name: CN-08-上海-电信-HTTPS
-  type: http
-  server: 180.166.128.182
-  port: 11200
-  tls: true
-  skip-cert-verify: true
-- name: CN-09-浙江杭州-移动-HTTP
+  server: 153.0.171.163
+  port: 8085
+- name: CN-06-湖北武汉-电信-SOCKS5
+  type: socks5
+  server: 58.48.84.30
+  port: 7302
+- name: CN-07-浙江杭州-移动-HTTP
   type: http
   server: 39.172.97.192
   port: 8060
-- name: CN-10-江苏南京-电信-HTTP
+- name: CN-08-上海-电信-SOCKS5
+  type: socks5
+  server: 117.50.223.75
+  port: 1080
+- name: CN-09-浙江杭州-HangzhouAlib-HTTP
   type: http
-  server: 180.125.216.109
-  port: 8118
+  server: 120.55.240.71
+  port: 8647
+- name: CN-10-贵州贵阳-CloudComputi-HTTP
+  type: http
+  server: 140.246.125.194
+  port: 9099
 proxy-groups:
 - name: CN-Select
   type: select
   proxies:
   - CN-Auto
   - CN-01-浙江杭州-联通-HTTP
-  - CN-02-上海-联通-HTTP
-  - CN-03-浙江Shaoxing-电信-HTTP
-  - CN-04-海南海口-联通-HTTP
-  - CN-05-吉林长春-联通-HTTP
-  - CN-06-安徽合肥-电信-HTTP
-  - CN-07-江苏南京-电信-HTTPS
-  - CN-08-上海-电信-HTTPS
-  - CN-09-浙江杭州-移动-HTTP
-  - CN-10-江苏南京-电信-HTTP
+  - CN-02-上海-电信-HTTPS
+  - CN-03-吉林长春-联通-HTTP
+  - CN-04-上海-联通-HTTP
+  - CN-05-海南海口-联通-HTTP
+  - CN-06-湖北武汉-电信-SOCKS5
+  - CN-07-浙江杭州-移动-HTTP
+  - CN-08-上海-电信-SOCKS5
+  - CN-09-浙江杭州-HangzhouAlib-HTTP
+  - CN-10-贵州贵阳-CloudComputi-HTTP
   - DIRECT
 - name: CN-Auto
   type: url-test
@@ -71,14 +69,14 @@ proxy-groups:
   tolerance: 50
   proxies:
   - CN-01-浙江杭州-联通-HTTP
-  - CN-02-上海-联通-HTTP
-  - CN-03-浙江Shaoxing-电信-HTTP
-  - CN-04-海南海口-联通-HTTP
-  - CN-05-吉林长春-联通-HTTP
-  - CN-06-安徽合肥-电信-HTTP
-  - CN-07-江苏南京-电信-HTTPS
-  - CN-08-上海-电信-HTTPS
-  - CN-09-浙江杭州-移动-HTTP
-  - CN-10-江苏南京-电信-HTTP
+  - CN-02-上海-电信-HTTPS
+  - CN-03-吉林长春-联通-HTTP
+  - CN-04-上海-联通-HTTP
+  - CN-05-海南海口-联通-HTTP
+  - CN-06-湖北武汉-电信-SOCKS5
+  - CN-07-浙江杭州-移动-HTTP
+  - CN-08-上海-电信-SOCKS5
+  - CN-09-浙江杭州-HangzhouAlib-HTTP
+  - CN-10-贵州贵阳-CloudComputi-HTTP
 rules:
 - MATCH,CN-Select
