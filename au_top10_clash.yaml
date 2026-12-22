@@ -4,55 +4,53 @@ mode: rule
 log-level: info
 unified-delay: true
 proxies:
-- name: AU-01-Sydney-DickerDataLt-SOCKS5
-  type: socks5
-  server: 103.248.47.230
-  port: 1080
-- name: AU-02-Brisbane-GSLNetworksP-HTTPS
+- name: AU-01-Sydney-CloudflareLo-HTTP
   type: http
-  server: 103.62.50.130
-  port: 443
-  tls: true
-  skip-cert-verify: true
+  server: 103.169.142.115
+  port: 80
+- name: AU-02-Sydney-CloudflareLo-HTTP
+  type: http
+  server: 103.169.142.104
+  port: 80
 - name: AU-03-Sydney-CloudflareLo-HTTP
   type: http
-  server: 103.169.142.45
+  server: 103.169.142.6
   port: 80
 - name: AU-04-Sydney-CloudflareLo-HTTP
   type: http
-  server: 103.169.142.20
+  server: 103.169.142.44
   port: 80
 - name: AU-05-Sydney-CloudflareLo-HTTP
   type: http
-  server: 103.169.142.228
+  server: 103.169.142.229
   port: 80
 - name: AU-06-Sydney-CloudflareLo-HTTP
   type: http
-  server: 103.169.142.1
+  server: 103.169.142.108
   port: 80
 - name: AU-07-Sydney-CloudflareLo-HTTP
   type: http
-  server: 103.169.142.19
+  server: 103.169.142.249
   port: 80
 - name: AU-08-Sydney-CloudflareLo-HTTP
   type: http
-  server: 103.169.142.84
+  server: 103.169.142.96
   port: 80
 - name: AU-09-Sydney-CloudflareLo-HTTP
   type: http
-  server: 103.169.142.154
+  server: 103.169.142.90
   port: 80
 - name: AU-10-Sydney-CloudflareLo-HTTP
   type: http
-  server: 103.169.142.205
+  server: 103.169.142.26
   port: 80
 proxy-groups:
 - name: AU-Select
   type: select
   proxies:
   - AU-Auto
-  - AU-01-Sydney-DickerDataLt-SOCKS5
-  - AU-02-Brisbane-GSLNetworksP-HTTPS
+  - AU-01-Sydney-CloudflareLo-HTTP
+  - AU-02-Sydney-CloudflareLo-HTTP
   - AU-03-Sydney-CloudflareLo-HTTP
   - AU-04-Sydney-CloudflareLo-HTTP
   - AU-05-Sydney-CloudflareLo-HTTP
@@ -68,8 +66,8 @@ proxy-groups:
   interval: 300
   tolerance: 50
   proxies:
-  - AU-01-Sydney-DickerDataLt-SOCKS5
-  - AU-02-Brisbane-GSLNetworksP-HTTPS
+  - AU-01-Sydney-CloudflareLo-HTTP
+  - AU-02-Sydney-CloudflareLo-HTTP
   - AU-03-Sydney-CloudflareLo-HTTP
   - AU-04-Sydney-CloudflareLo-HTTP
   - AU-05-Sydney-CloudflareLo-HTTP
