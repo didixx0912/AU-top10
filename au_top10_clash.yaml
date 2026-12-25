@@ -8,41 +8,43 @@ proxies:
   type: http
   server: 114.111.151.41
   port: 80
-- name: AU-02-Melbourne-AussieFibreP-HTTP
+- name: AU-02-Sydney-DickerDataLt-SOCKS5
+  type: socks5
+  server: 103.248.47.230
+  port: 1080
+- name: AU-03-Sydney-AmazoncomInc-HTTP
   type: http
-  server: 159.196.182.72
-  port: 8080
-- name: AU-03-Sydney-CloudflareLo-HTTP
+  server: 3.106.217.241
+  port: 3128
+- name: AU-04-Brisbane-AussieFibreP-HTTP
   type: http
-  server: 103.169.142.115
-  port: 80
-- name: AU-04-Sydney-CloudflareLo-HTTP
+  server: 180.181.215.232
+  port: 3128
+- name: AU-05-Brisbane-GSLNetworksP-HTTPS
   type: http
-  server: 103.169.142.104
-  port: 80
-- name: AU-05-Sydney-CloudflareLo-HTTP
-  type: http
-  server: 103.169.142.6
-  port: 80
+  server: 103.62.50.130
+  port: 443
+  tls: true
+  skip-cert-verify: true
 - name: AU-06-Sydney-CloudflareLo-HTTP
   type: http
-  server: 103.169.142.229
+  server: 103.169.142.125
   port: 80
 - name: AU-07-Sydney-CloudflareLo-HTTP
   type: http
-  server: 103.169.142.44
+  server: 103.169.142.240
   port: 80
 - name: AU-08-Sydney-CloudflareLo-HTTP
   type: http
-  server: 103.169.142.90
+  server: 103.169.142.215
   port: 80
 - name: AU-09-Sydney-CloudflareLo-HTTP
   type: http
-  server: 103.169.142.96
+  server: 103.169.142.131
   port: 80
 - name: AU-10-Sydney-CloudflareLo-HTTP
   type: http
-  server: 103.169.142.183
+  server: 103.169.142.45
   port: 80
 proxy-groups:
 - name: AU-Select
@@ -50,10 +52,10 @@ proxy-groups:
   proxies:
   - AU-Auto
   - AU-01-Melbourne-IntervolvePt-HTTP
-  - AU-02-Melbourne-AussieFibreP-HTTP
-  - AU-03-Sydney-CloudflareLo-HTTP
-  - AU-04-Sydney-CloudflareLo-HTTP
-  - AU-05-Sydney-CloudflareLo-HTTP
+  - AU-02-Sydney-DickerDataLt-SOCKS5
+  - AU-03-Sydney-AmazoncomInc-HTTP
+  - AU-04-Brisbane-AussieFibreP-HTTP
+  - AU-05-Brisbane-GSLNetworksP-HTTPS
   - AU-06-Sydney-CloudflareLo-HTTP
   - AU-07-Sydney-CloudflareLo-HTTP
   - AU-08-Sydney-CloudflareLo-HTTP
@@ -67,10 +69,10 @@ proxy-groups:
   tolerance: 50
   proxies:
   - AU-01-Melbourne-IntervolvePt-HTTP
-  - AU-02-Melbourne-AussieFibreP-HTTP
-  - AU-03-Sydney-CloudflareLo-HTTP
-  - AU-04-Sydney-CloudflareLo-HTTP
-  - AU-05-Sydney-CloudflareLo-HTTP
+  - AU-02-Sydney-DickerDataLt-SOCKS5
+  - AU-03-Sydney-AmazoncomInc-HTTP
+  - AU-04-Brisbane-AussieFibreP-HTTP
+  - AU-05-Brisbane-GSLNetworksP-HTTPS
   - AU-06-Sydney-CloudflareLo-HTTP
   - AU-07-Sydney-CloudflareLo-HTTP
   - AU-08-Sydney-CloudflareLo-HTTP
