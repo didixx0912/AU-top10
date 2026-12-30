@@ -16,33 +16,33 @@ proxies:
   type: http
   server: 210.8.69.106
   port: 808
-- name: AU-04-Sydney-CloudflareLo-HTTP
+- name: AU-04-Melbourne-AussieFibreP-HTTP
   type: http
-  server: 103.169.142.176
-  port: 80
-- name: AU-05-Sydney-CloudflareLo-HTTP
+  server: 159.196.182.72
+  port: 8080
+- name: AU-05-Brisbane-AussieFibreP-HTTP
   type: http
-  server: 103.169.142.81
-  port: 80
+  server: 180.181.215.232
+  port: 3128
 - name: AU-06-Sydney-CloudflareLo-HTTP
   type: http
-  server: 103.169.142.87
+  server: 103.169.142.114
   port: 80
 - name: AU-07-Sydney-CloudflareLo-HTTP
   type: http
-  server: 103.169.142.159
+  server: 103.169.142.50
   port: 80
 - name: AU-08-Sydney-CloudflareLo-HTTP
   type: http
-  server: 103.169.142.153
+  server: 103.169.142.171
   port: 80
 - name: AU-09-Sydney-CloudflareLo-HTTP
   type: http
-  server: 103.169.142.224
+  server: 103.169.142.21
   port: 80
 - name: AU-10-Sydney-CloudflareLo-HTTP
   type: http
-  server: 103.169.142.114
+  server: 103.169.142.178
   port: 80
 proxy-groups:
 - name: AU-Select
@@ -52,8 +52,8 @@ proxy-groups:
   - AU-01-Melbourne-IntervolvePt-HTTP
   - AU-02-Melbourne-AAPTLimited-HTTP
   - AU-03-Adelaide-Escapenet-HTTP
-  - AU-04-Sydney-CloudflareLo-HTTP
-  - AU-05-Sydney-CloudflareLo-HTTP
+  - AU-04-Melbourne-AussieFibreP-HTTP
+  - AU-05-Brisbane-AussieFibreP-HTTP
   - AU-06-Sydney-CloudflareLo-HTTP
   - AU-07-Sydney-CloudflareLo-HTTP
   - AU-08-Sydney-CloudflareLo-HTTP
@@ -69,8 +69,8 @@ proxy-groups:
   - AU-01-Melbourne-IntervolvePt-HTTP
   - AU-02-Melbourne-AAPTLimited-HTTP
   - AU-03-Adelaide-Escapenet-HTTP
-  - AU-04-Sydney-CloudflareLo-HTTP
-  - AU-05-Sydney-CloudflareLo-HTTP
+  - AU-04-Melbourne-AussieFibreP-HTTP
+  - AU-05-Brisbane-AussieFibreP-HTTP
   - AU-06-Sydney-CloudflareLo-HTTP
   - AU-07-Sydney-CloudflareLo-HTTP
   - AU-08-Sydney-CloudflareLo-HTTP
