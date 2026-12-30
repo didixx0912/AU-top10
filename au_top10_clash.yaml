@@ -8,41 +8,41 @@ proxies:
   type: http
   server: 114.111.151.41
   port: 80
-- name: AU-02-Melbourne-AAPTLimited-HTTP
+- name: AU-02-Melbourne-URLNetworks-HTTP
+  type: http
+  server: 38.9.2.64
+  port: 8080
+- name: AU-03-Melbourne-AAPTLimited-HTTP
   type: http
   server: 61.29.96.146
   port: 8000
-- name: AU-03-Adelaide-Escapenet-HTTP
+- name: AU-04-Adelaide-Escapenet-HTTP
   type: http
   server: 210.8.69.106
   port: 808
-- name: AU-04-Melbourne-AussieFibreP-HTTP
+- name: AU-05-Sydney-CloudflareLo-HTTP
   type: http
-  server: 159.196.182.72
-  port: 8080
-- name: AU-05-Brisbane-AussieFibreP-HTTP
-  type: http
-  server: 180.181.215.232
-  port: 3128
+  server: 103.169.142.108
+  port: 80
 - name: AU-06-Sydney-CloudflareLo-HTTP
   type: http
-  server: 103.169.142.114
+  server: 103.169.142.249
   port: 80
 - name: AU-07-Sydney-CloudflareLo-HTTP
   type: http
-  server: 103.169.142.50
+  server: 103.169.142.90
   port: 80
 - name: AU-08-Sydney-CloudflareLo-HTTP
   type: http
-  server: 103.169.142.171
+  server: 103.169.142.179
   port: 80
 - name: AU-09-Sydney-CloudflareLo-HTTP
   type: http
-  server: 103.169.142.21
+  server: 103.169.142.24
   port: 80
 - name: AU-10-Sydney-CloudflareLo-HTTP
   type: http
-  server: 103.169.142.178
+  server: 103.169.142.183
   port: 80
 proxy-groups:
 - name: AU-Select
@@ -50,10 +50,10 @@ proxy-groups:
   proxies:
   - AU-Auto
   - AU-01-Melbourne-IntervolvePt-HTTP
-  - AU-02-Melbourne-AAPTLimited-HTTP
-  - AU-03-Adelaide-Escapenet-HTTP
-  - AU-04-Melbourne-AussieFibreP-HTTP
-  - AU-05-Brisbane-AussieFibreP-HTTP
+  - AU-02-Melbourne-URLNetworks-HTTP
+  - AU-03-Melbourne-AAPTLimited-HTTP
+  - AU-04-Adelaide-Escapenet-HTTP
+  - AU-05-Sydney-CloudflareLo-HTTP
   - AU-06-Sydney-CloudflareLo-HTTP
   - AU-07-Sydney-CloudflareLo-HTTP
   - AU-08-Sydney-CloudflareLo-HTTP
@@ -67,10 +67,10 @@ proxy-groups:
   tolerance: 50
   proxies:
   - AU-01-Melbourne-IntervolvePt-HTTP
-  - AU-02-Melbourne-AAPTLimited-HTTP
-  - AU-03-Adelaide-Escapenet-HTTP
-  - AU-04-Melbourne-AussieFibreP-HTTP
-  - AU-05-Brisbane-AussieFibreP-HTTP
+  - AU-02-Melbourne-URLNetworks-HTTP
+  - AU-03-Melbourne-AAPTLimited-HTTP
+  - AU-04-Adelaide-Escapenet-HTTP
+  - AU-05-Sydney-CloudflareLo-HTTP
   - AU-06-Sydney-CloudflareLo-HTTP
   - AU-07-Sydney-CloudflareLo-HTTP
   - AU-08-Sydney-CloudflareLo-HTTP
