@@ -4,61 +4,61 @@ mode: rule
 log-level: info
 unified-delay: true
 proxies:
-- name: AU-01-Sydney-CloudflareLo-HTTP
+- name: AU-01-Melbourne-IntervolvePt-HTTP
   type: http
-  server: 103.169.142.171
+  server: 114.111.151.41
   port: 80
-- name: AU-02-Sydney-CloudflareLo-HTTP
+- name: AU-02-Sydney-DickerDataLt-SOCKS5
+  type: socks5
+  server: 103.248.47.230
+  port: 1080
+- name: AU-03-Adelaide-Escapenet-HTTP
   type: http
-  server: 103.169.142.21
-  port: 80
-- name: AU-03-Sydney-CloudflareLo-HTTP
-  type: http
-  server: 103.169.142.111
-  port: 80
+  server: 210.8.69.106
+  port: 808
 - name: AU-04-Sydney-CloudflareLo-HTTP
   type: http
-  server: 103.169.142.178
+  server: 103.169.142.210
   port: 80
 - name: AU-05-Sydney-CloudflareLo-HTTP
   type: http
-  server: 103.169.142.192
+  server: 103.169.142.188
   port: 80
 - name: AU-06-Sydney-CloudflareLo-HTTP
   type: http
-  server: 103.169.142.61
+  server: 103.169.142.58
   port: 80
 - name: AU-07-Sydney-CloudflareLo-HTTP
   type: http
-  server: 103.169.142.211
+  server: 103.169.142.121
   port: 80
 - name: AU-08-Sydney-CloudflareLo-HTTP
   type: http
-  server: 103.169.142.48
+  server: 103.169.142.49
   port: 80
-- name: AU-09-Melbourne-AmazoncomInc-HTTP
+- name: AU-09-Sydney-CloudflareLo-HTTP
   type: http
-  server: 16.26.208.68
-  port: 8443
-- name: AU-10-Sydney-AmazoncomInc-HTTP
+  server: 103.169.142.60
+  port: 80
+- name: AU-10-Sydney-CloudflareLo-HTTP
   type: http
-  server: 16.176.232.186
-  port: 443
+  server: 103.169.142.139
+  port: 80
 proxy-groups:
 - name: AU-Select
   type: select
   proxies:
   - AU-Auto
-  - AU-01-Sydney-CloudflareLo-HTTP
-  - AU-02-Sydney-CloudflareLo-HTTP
-  - AU-03-Sydney-CloudflareLo-HTTP
+  - AU-01-Melbourne-IntervolvePt-HTTP
+  - AU-02-Sydney-DickerDataLt-SOCKS5
+  - AU-03-Adelaide-Escapenet-HTTP
   - AU-04-Sydney-CloudflareLo-HTTP
   - AU-05-Sydney-CloudflareLo-HTTP
   - AU-06-Sydney-CloudflareLo-HTTP
   - AU-07-Sydney-CloudflareLo-HTTP
   - AU-08-Sydney-CloudflareLo-HTTP
-  - AU-09-Melbourne-AmazoncomInc-HTTP
-  - AU-10-Sydney-AmazoncomInc-HTTP
+  - AU-09-Sydney-CloudflareLo-HTTP
+  - AU-10-Sydney-CloudflareLo-HTTP
   - DIRECT
 - name: AU-Auto
   type: url-test
@@ -66,15 +66,15 @@ proxy-groups:
   interval: 300
   tolerance: 50
   proxies:
-  - AU-01-Sydney-CloudflareLo-HTTP
-  - AU-02-Sydney-CloudflareLo-HTTP
-  - AU-03-Sydney-CloudflareLo-HTTP
+  - AU-01-Melbourne-IntervolvePt-HTTP
+  - AU-02-Sydney-DickerDataLt-SOCKS5
+  - AU-03-Adelaide-Escapenet-HTTP
   - AU-04-Sydney-CloudflareLo-HTTP
   - AU-05-Sydney-CloudflareLo-HTTP
   - AU-06-Sydney-CloudflareLo-HTTP
   - AU-07-Sydney-CloudflareLo-HTTP
   - AU-08-Sydney-CloudflareLo-HTTP
-  - AU-09-Melbourne-AmazoncomInc-HTTP
-  - AU-10-Sydney-AmazoncomInc-HTTP
+  - AU-09-Sydney-CloudflareLo-HTTP
+  - AU-10-Sydney-CloudflareLo-HTTP
 rules:
 - MATCH,AU-Select
